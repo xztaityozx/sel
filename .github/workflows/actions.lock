@@ -5,15 +5,15 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/actions.yaml':
         - 'actions/checkout@v7.0.1'
-        - 'reviewdog/action-actionlint@v1.84.1'
+        - 'reviewdog/action-actionlint@v1.85.1'
     '.github/workflows/benchmark.yml':
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-go@v7.0.0'
-        - 'jdx/mise-action@v5.4.0'
+        - 'actions/setup-go@v7.1.0'
+        - 'jdx/mise-action@v5.6.2'
     '.github/workflows/go.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
-        - 'actions/setup-go@v7.0.0'
+        - 'actions/setup-go@v7.1.0'
         - 'golangci/golangci-lint-action@v9.3.0'
         - 'goreleaser/goreleaser-action@v7.3.0'
     '.github/workflows/verify-actions.yaml':
@@ -29,9 +29,9 @@ dependencies:
         commit: 'sha1-3d3c42e5aac5ba805825da76410c181273ba90b1'
         owner_id: 44036562
         repo_id: 197814629
-    'actions/setup-go@v7.0.0':
-        ref: 'v7.0.0'
-        commit: 'sha1-b7ad1dad31e06c5925ef5d2fc7ad053ef454303e'
+    'actions/setup-go@v7.1.0':
+        ref: 'v7.1.0'
+        commit: 'sha1-d8cbb8045d7f43706b9177cceb36c1f91a6644d5'
         owner_id: 44036562
         repo_id: 192624594
     'golangci/golangci-lint-action@v9.3.0':
@@ -44,13 +44,13 @@ dependencies:
         commit: 'sha1-a4f02ab5355a589de60d917a659ce617ed19b3de'
         owner_id: 24697112
         repo_id: 209873006
-    'jdx/mise-action@v5.4.0':
-        ref: 'v5.4.0'
-        commit: 'sha1-3277a0f272901982804abc53abd93520db809be4'
+    'jdx/mise-action@v5.6.2':
+        ref: 'v5.6.2'
+        commit: 'sha1-409a78585f16b1cb5a75497118d8054c35839b01'
         owner_id: 216188
         repo_id: 738284564
-    'reviewdog/action-actionlint@v1.84.1':
-        ref: 'v1.84.1'
-        commit: 'sha1-ae857e78c1b42b3d0a49637181b09d3d56d402b4'
+    'reviewdog/action-actionlint@v1.85.1':
+        ref: 'v1.85.1'
+        commit: 'sha1-63472f129a96809089d4399247e62e489ab2d3ec'
         owner_id: 48765237
         repo_id: 385059686

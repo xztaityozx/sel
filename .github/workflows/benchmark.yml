@@ -25,10 +25,10 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 0
-      - uses: actions/setup-go@v7.0.0
+      - uses: actions/setup-go@v7.1.0
         with:
           go-version: ^1.26
-      - uses: jdx/mise-action@v5.4.0
+      - uses: jdx/mise-action@v5.6.2
 
       # 比較の公平さのため、head も base も同じコマンドでビルドする (Makefile は使わない)
       - name: Build head
