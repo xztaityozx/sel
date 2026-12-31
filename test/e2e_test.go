@@ -941,6 +941,42 @@ func Test_E2E(t *testing.T) {
 			expectedError:  nil,
 		},
 		{
+			name: "sel 2:-1 continues after short and empty lines",
+			input: input{
+				args:  []string{"2:-1"},
+				stdin: []string{"a b c", "a", "", "d e"},
+			},
+			expectedStdout: []string{"b c", "", "", "e"},
+			expectedStderr: []string{""},
+		},
+		{
+			name: "sel -1: continues after an empty line",
+			input: input{
+				args:  []string{"-1:"},
+				stdin: []string{"a b", "", "c d"},
+			},
+			expectedStdout: []string{"b", "", "d"},
+			expectedStderr: []string{""},
+		},
+		{
+			name: "sel -1:2:-1 skips a short line in reverse",
+			input: input{
+				args:  []string{"-1:2:-1"},
+				stdin: []string{"a b c", "a", "", "d e"},
+			},
+			expectedStdout: []string{"c b", "", "", "e"},
+			expectedStderr: []string{""},
+		},
+		{
+			name: "sel -3: selects only available columns without treating a resolved zero as the whole line",
+			input: input{
+				args:  []string{"-3:"},
+				stdin: []string{"a b", "c", "", "d e f g"},
+			},
+			expectedStdout: []string{"a b", "c", "", "e f g"},
+			expectedStderr: []string{""},
+		},
+		{
 			name: "sel -2:-1 works without --",
 			input: input{
 				args:  []string{"-2:-1"},

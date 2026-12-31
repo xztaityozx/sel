@@ -3,6 +3,7 @@ package column
 import (
 	"bytes"
 	"io"
+	"math"
 	"math/rand"
 	"strconv"
 	"strings"
@@ -57,6 +58,10 @@ func TestRangeSelector_Select(t *testing.T) {
 			{start: 1, step: 1, stop: 5, expects: []int{0, 1, 2, 3, 4}},
 			{start: 5, step: -1, stop: 1, expects: []int{4, 3, 2, 1, 0}},
 			{start: 1, step: 1, stop: 1, expects: []int{0}},
+			{start: 1, step: math.MaxInt, stop: -1, expects: []int{0}},
+			{start: -23, step: 2, stop: 4, expects: []int{1, 3}},
+			{start: 23, step: -2, stop: -4, expects: []int{18, 16}},
+			{start: -18, step: -1, stop: -22, expects: []int{2, 1, 0}},
 			{start: -1, step: -1, stop: -5, expects: []int{19, 18, 17, 16, 15}},
 			{start: 1, step: 2, stop: 10, expects: []int{0, 2, 4, 6, 8}},
 			{start: -1, step: -2, stop: -10, expects: []int{19, 17, 15, 13, 11}},
@@ -80,6 +85,10 @@ func TestRangeSelector_Select(t *testing.T) {
 			step  int
 			stop  int
 		}{
+			{start: 5, step: 1, stop: 1},
+			{start: 1, step: -1, stop: 5},
+			{start: -1, step: 1, stop: 1},
+			{start: -21, step: 1, stop: -21},
 			{start: 0, step: -1, stop: 5},
 			{start: 5, step: 1, stop: 0},
 			{start: 1000, step: 1, stop: 1000},
