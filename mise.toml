@@ -1,4 +1,4 @@
 [tools]
-golangci-lint = "2.13.2"
+golangci-lint = "2.16.0"
 # JSON の形式がメジャーバージョンで変わるので固定する (.github/benchmark.sh が読んでいる)
 hyperfine = "2.0.0"
